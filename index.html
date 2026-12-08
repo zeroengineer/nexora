@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA International Trading LLC — A Next Aura of Global Freshness</title>
+<meta name="description" content="NEXORA International Trading LLC — A Next Aura of Global Freshness.">
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<script>
+  document.documentElement.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-loading');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+</script>
+<style>
+:root{
+  --paper:#ffffff; --paper-2:#f3f5f3; --white:#fff; --ink:#120f08; --ink-2:#2a261c;
+  --ink-muted:#555555; --on-ink-muted:#b3b3b3; --line:rgba(18,15,8,.16); --line-inv:rgba(255,255,255,.16);
+  --green:#017b03; --green-deep:#006401; --blue:#120f08; --blue-deep:#120f08;
+  --gold:#017b03; --gold-hi:#cfe8cf; --bronze:#120f08;
+  --ease: cubic-bezier(.625,.05,0,1);
+  --gut: clamp(15px,1.4vw,24px);
+  --pad: clamp(72px,10vw,160px);
+  --bevel: clamp(16px,2.2vw,40px);
+  --edge: clamp(20px,4.2vw,60px);
+  --sans:"Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:clamp(16px,1.1vw,19px);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.is-loading body{overflow:hidden}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+h1,h2,h3,p{margin:0}
+ul{list-style:none;margin:0;padding:0}
+::selection{background:var(--gold-hi);color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.on-ink :focus-visible{outline-color:var(--gold-hi)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:var(--gut);top:12px;z-index:200;background:var(--green);color:var(--white);padding:12px 18px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.08em;transform:translateY(-300%);transition:transform .3s var(--ease)}
+.skip-link:focus{transform:none}
+
+/* ---------- type ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-weight:500;text-transform:uppercase;font-size:clamp(11px,.85vw,13px);letter-spacing:.08em;line-height:1.2}
+.eyebrow::before{content:"";width:6px;height:6px;background:var(--green);flex:none}
+.mono{font-family:var(--mono);font-size:clamp(11px,.85vw,13px);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.h2{font-weight:500;font-size:clamp(32px,3.6vw,60px);letter-spacing:-.035em;line-height:1.04}
+.h3{font-weight:500;font-size:clamp(22px,2vw,34px);letter-spacing:-.025em;line-height:1.1}
+.wrap{padding-inline:var(--edge)}
+.bevel{clip-path:polygon(0 0,calc(100% - var(--bevel)) 0,100% var(--bevel),100% 100%,0 100%)}
+.bevel-br{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--bevel)),calc(100% - var(--bevel)) 100%,0 100%)}
+.bevel-tl{clip-path:polygon(var(--bevel) 0,100% 0,100% 100%,0 100%,0 var(--bevel))}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;gap:2px;height:52px;align-items:stretch;font-weight:500;font-size:16px;letter-spacing:-.01em}
+.btn__label{display:flex;align-items:center;padding:0 22px;background:var(--green);color:var(--white)}
+.btn__arrow{position:relative;width:52px;overflow:hidden;background:var(--green);color:var(--white)}
+.btn__arrow svg{position:absolute;inset:0;margin:auto;width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn__arrow svg + svg{transform:translateX(-200%)}
+.btn:hover .btn__arrow svg:first-child,.btn:focus-visible .btn__arrow svg:first-child{transform:translateX(200%)}
+.btn:hover .btn__arrow svg + svg,.btn:focus-visible .btn__arrow svg + svg{transform:none}
+.btn--ghost .btn__label,.btn--ghost .btn__arrow{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn--ink .btn__label{background:var(--ink);color:var(--white)}
+.btn--ink .btn__arrow{background:var(--green);color:var(--white)}
+
+/* bevelled outline tag (Registix chip) */
+.tag{position:relative;display:inline-flex;align-items:center;height:38px;padding:0 16px;font-family:var(--mono);font-size:clamp(11px,.9vw,14px);letter-spacing:.1em;text-transform:uppercase;font-weight:500;background:var(--green);--c:9px;clip-path:polygon(var(--c) 0,100% 0,100% 100%,0 100%,0 var(--c));isolation:isolate}
+.tag::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--tag-bg,var(--white));clip-path:polygon(calc(var(--c) - .5px) 0,100% 0,100% 100%,0 100%,0 calc(var(--c) - .5px))}
+
+/* square arrow buttons */
+.sqbtn{width:60px;height:60px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);background:var(--white);overflow:hidden;position:relative}
+.sqbtn svg{width:26px;height:26px;transition:transform .45s var(--ease)}
+.sqbtn--prev:hover svg{transform:translateX(-5px)}
+.sqbtn--next:hover svg{transform:translateX(5px)}
+.sqpair{display:flex}
+.sqpair .sqbtn + .sqbtn{margin-left:-1px}
+
+/* ---------- loader ---------- */
+.loader{display:none}
+.js .loader{display:block;position:fixed;inset:0;z-index:150;pointer-events:none;animation:loaderFailsafe 0s 3.5s forwards}
+html.is-loading .loader{pointer-events:auto}
+.loader__half{position:absolute;left:0;right:0;height:50.5%;background:var(--ink)}
+.loader__half--top{top:0}
+.loader__half--bot{bottom:0}
+.loader__inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--white)}
+.loader__emblem{width:96px;height:auto}
+.loader__count{font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:var(--on-ink-muted);font-variant-numeric:tabular-nums}
+.loader__count b{color:var(--white);font-weight:500}
+.loader__line{width:min(240px,60vw);height:1px;background:var(--line-inv);position:relative;overflow:hidden}
+.loader__line i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@keyframes loaderFailsafe{to{visibility:hidden;opacity:0}}
+@media (prefers-reduced-motion:reduce){.js .loader{display:none}}
+
+/* ---------- nav (floating ink bar) ---------- */
+.nav{position:fixed;top:clamp(10px,1.4vw,20px);left:0;right:0;z-index:100;display:flex;justify-content:center;padding-inline:var(--gut);pointer-events:none}
+.nav__bar{pointer-events:auto;position:relative;width:100%;max-width:1160px;height:56px;background:var(--ink);color:var(--white);border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 10px 0 22px;transition:max-width .8s var(--ease)}
+.nav.is-compact .nav__bar{max-width:960px}
+.nav__brand{display:flex;align-items:center;min-height:44px}
+.nav__brand img{height:26px;width:auto}
+.nav__right{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px)}
+.nav__links{display:flex;gap:clamp(14px,1.9vw,28px)}
+.nav__link{position:relative;display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.nav__link::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav__link:hover::after,.nav__link:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.nav__btns{display:flex;gap:8px}
+.nbtn{display:inline-flex;align-items:center;height:34px;padding:0 14px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;overflow:hidden;position:relative}
+.nbtn--green{background:var(--green)}
+.nbtn--blue{background:var(--blue-deep)}
+.nbtn span{display:block;line-height:34px;transition:transform .45s var(--ease)}
+.nbtn span::after{content:attr(data-t);position:absolute;left:0;top:100%}
+.nbtn span{position:relative}
+.nbtn:hover span,.nbtn:focus-visible span{transform:translateY(-100%)}
+.nav__burger{display:none;width:44px;height:44px;position:relative}
+.nav__burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--white);transition:transform .45s var(--ease)}
+.nav__burger span:first-child{top:17px}
+.nav__burger span:last-child{top:25px}
+.menu-open .nav__burger span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-open .nav__burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:90;background:var(--ink);color:var(--white);padding:120px var(--edge) 32px;display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;opacity:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:24px 24px}
+.menu__links a{display:block;overflow:hidden;font-weight:500;font-size:clamp(44px,13vw,96px);letter-spacing:-.04em;line-height:1.05}
+.menu__links a span{display:inline-flex;align-items:baseline;gap:14px;padding-block:4px}
+.menu__links small{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold-hi);font-weight:500}
+.menu__foot{display:flex;justify-content:space-between;color:var(--on-ink-muted)}
+
+/* ---------- hero: split screen ---------- */
+.hero{position:relative;height:100svh;min-height:600px;display:flex;overflow:hidden;background:var(--paper)}
+.side{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--edge) clamp(28px,6vh,60px);overflow:hidden;isolation:isolate;transition:flex-grow .8s var(--ease)}
+.side--import{background:var(--green-deep);color:var(--white);--tag-bg:var(--green-deep)}
+.side--import .tag{background:rgba(255,255,255,.55)}
+.side--import .side__spot{background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.side--import .side__go{background:var(--white);color:var(--green-deep)}
+.side--export{background:var(--paper);color:var(--ink);--tag-bg:var(--paper)}
+.side__label{position:absolute;top:clamp(92px,13vh,120px);left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;gap:16px}
+.side--import .side__label{color:rgba(255,255,255,.72)}
+.side--export .side__label{color:var(--ink-muted)}
+.side__visual{position:absolute;left:0;right:0;top:15%;bottom:30%;display:grid;place-items:center;z-index:-1;pointer-events:none}
+.side__visual-in{position:relative;height:100%;max-height:440px;aspect-ratio:1;transition:transform 1s var(--ease)}
+.side--export .side__visual-in{aspect-ratio:4/3;max-height:360px;width:min(86%,520px);height:auto}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.ring text{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;fill:rgba(255,255,255,.75)}
+.hero__emblem{position:absolute;left:18%;top:18%;width:64%;height:auto}
+.xray{position:absolute;inset:-30%;width:160%;height:160%;opacity:.12;transition:opacity .8s var(--ease)}
+.crates{width:100%;height:auto}
+.side__title{font-weight:600;font-size:clamp(48px,5.2vw,88px);letter-spacing:-.05em;line-height:.95}
+.side__tags{margin-top:clamp(28px,5vh,56px);display:flex;flex-wrap:wrap;gap:12px}
+.side--import .tag{color:var(--white)}
+.side__spot{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(1,123,3,.38),rgba(1,123,3,0));opacity:0;z-index:-1;pointer-events:none;transition:opacity .5s var(--ease)}
+.side--export .side__spot{background:radial-gradient(closest-side,rgba(1,123,3,.30),rgba(1,123,3,0))}
+.side__dim{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .7s var(--ease)}
+.side__go{position:absolute;right:var(--edge);bottom:clamp(28px,6vh,60px);width:52px;height:52px;display:grid;place-items:center;background:var(--green);color:var(--white);overflow:hidden}
+.side__go svg{width:20px;height:20px;transition:transform .5s var(--ease)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:901px) and (hover:hover) and (pointer:fine){
+  .hero:hover .side:hover{flex-grow:1.3}
+  .hero:hover .side:not(:hover) .side__dim{opacity:.35}
+  .side:hover .side__visual-in{transform:scale(1.04)}
+  .side:hover .xray{opacity:.4}
+  .side:hover .side__spot{opacity:1}
+  .side:hover .side__go svg{transform:rotate(-45deg)}
+}
+
+/* ---------- statement (h1) ---------- */
+.statement{padding-block:clamp(110px,15vw,240px);text-align:center;background:var(--white)}
+.statement .eyebrow{justify-content:center}
+.st__h1{margin:clamp(24px,2.6vw,40px) auto 0;max-width:15ch;font-weight:500;font-size:clamp(44px,6vw,104px);letter-spacing:-.045em;line-height:1.02}
+.st__accent{position:relative;display:inline-block;color:var(--green);white-space:nowrap}
+.st__ghost{visibility:hidden}
+.st__typed{position:absolute;left:0;top:0;white-space:nowrap}
+.caret{display:inline-block;width:.07em;height:.92em;margin-left:.04em;vertical-align:-.08em;background:var(--green);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.st__para{margin:clamp(24px,2.4vw,36px) auto 0;max-width:46ch;color:var(--ink-muted);font-size:clamp(17px,1.25vw,21px)}
+.st__btns{margin-top:clamp(28px,3vw,44px);display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ---------- angled marquee ---------- */
+.ticks{position:relative;padding-block:clamp(60px,7vw,110px);overflow:hidden}
+.band{position:relative;width:120vw;margin-left:-10vw;overflow:hidden;padding-block:clamp(14px,1.6vw,26px)}
+.band--a{background:var(--green);color:var(--white);transform:rotate(-3deg);z-index:2}
+.band--b{background:var(--ink);color:var(--white);transform:rotate(2deg);margin-top:12px}
+.band__track{display:flex;width:max-content;will-change:transform}
+.band__group{display:flex;align-items:center;flex:none;font-weight:700;font-size:clamp(28px,3.8vw,60px);letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.band__group > span{padding-inline:.4em}
+.band__star{width:.55em;height:.55em;flex:none}
+.band--a .band__star{color:var(--white)}
+.band--b .band__star{color:var(--gold)}
+.band--b .band__group{color:rgba(255,255,255,.62)}
+
+/* ---------- about ---------- */
+.about{padding-block:var(--pad)}
+.about__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.about__h2{margin-top:clamp(20px,2vw,32px);max-width:14ch}
+.acc{margin-top:clamp(36px,4vw,64px)}
+.acc__item{border-top:1px solid var(--line)}
+.acc__item:last-child{border-bottom:1px solid var(--line)}
+.acc__btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(20px,2vw,30px) 0;min-height:44px}
+.acc__icon{position:relative;flex:none;width:26px;height:26px;background:var(--green)}
+.acc__icon::before,.acc__icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--white);transition:transform .5s var(--ease)}
+.acc__icon::after{transform:rotate(90deg)}
+.acc__btn[aria-expanded="true"] .acc__icon::after{transform:rotate(0deg)}
+.acc__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.acc__panel > div{overflow:hidden}
+.acc__item.is-open .acc__panel{grid-template-rows:1fr}
+.acc__panel p{padding-bottom:clamp(24px,2.4vw,40px);max-width:40ch;color:var(--ink-2);opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.acc__item.is-open .acc__panel p{opacity:1;transform:none;transition-delay:.12s}
+.mapcard{position:relative;aspect-ratio:7/6;background:var(--blue-deep);color:var(--white);overflow:hidden;isolation:isolate}
+.mapcard__grid{position:absolute;left:50%;top:50%;width:76%;margin-left:-38%;margin-top:-38%;opacity:.95}
+.mapcard__grid-in{animation:spin 120s linear infinite;transform-origin:50% 50%}
+.mapcard__dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:22px 22px;z-index:-1}
+.mapcard__lbl{position:absolute;color:rgba(255,255,255,.8)}
+.mapcard__lbl--tl{left:24px;top:24px}
+.mapcard__lbl--bl{left:24px;bottom:24px}
+.mapcard__lbl--br{right:24px;bottom:24px}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(3.2);opacity:0}}
+
+/* ---------- products ---------- */
+.products{--step:clamp(24px,3vw,44px);background:var(--paper);padding-block:calc(var(--pad) + var(--step)) var(--pad);clip-path:polygon(0 var(--step),calc(48% - var(--step)) var(--step),48% 0,100% 0,100% 100%,0 100%)}
+.pframe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pbox{position:relative;border:1px solid var(--line);padding:clamp(28px,4vw,60px)}
+.pbox + .pbox{border-left:0}
+.sq{position:absolute;width:10px;height:10px;background:var(--green);right:-5px}
+.sq--t{top:-5px}
+.sq--b{bottom:-5px}
+.plist{margin-top:clamp(32px,4vw,60px);display:flex;flex-direction:column}
+.ptab{display:flex;align-items:center;gap:14px;min-height:44px;padding-block:6px;font-weight:500;font-size:clamp(22px,2vw,32px);letter-spacing:-.03em;color:var(--ink-muted);transition:color .3s}
+.ptab::before{content:"";width:8px;height:8px;background:var(--green);transform:scale(0);transition:transform .45s var(--ease)}
+.ptab:hover{color:var(--ink)}
+.ptab[aria-selected="true"]{color:var(--ink)}
+.ptab[aria-selected="true"]::before{transform:scale(1)}
+.ptab__n{font-family:var(--mono);font-size:12px;letter-spacing:.08em;margin-left:auto;color:var(--ink-muted)}
+.pbox--stage{display:grid;min-height:clamp(480px,42vw,600px);background:var(--white)}
+.pslide{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.pslide[hidden]{display:none}
+.pslide__top{display:flex;justify-content:space-between;align-items:center;color:var(--ink-muted)}
+.pslide__tags{display:flex;gap:8px;flex-wrap:wrap}
+.pslide__motif{align-self:center;width:clamp(140px,15vw,230px);height:auto}
+.pslide__bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;padding-right:76px;position:relative}
+.pslide__bottom p{margin-top:12px;max-width:40ch;color:var(--ink-2)}
+.pslide__specs{margin-top:16px;color:var(--ink-2);line-height:1.9}
+.pnav{position:absolute;right:clamp(28px,4vw,60px);bottom:clamp(28px,4vw,60px)}
+.pcount{font-variant-numeric:tabular-nums}
+
+/* ---------- CTA ---------- */
+.cta{padding:var(--pad) 10px 10px;background:var(--white)}
+.cta__block{position:relative;background:var(--green);color:var(--white);min-height:clamp(480px,46vw,720px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,6vw,96px) var(--edge);overflow:hidden;isolation:isolate}
+.cta__block .eyebrow{color:var(--gold-hi)}
+.cta__block .eyebrow::before{background:var(--gold-hi)}
+.cta__title{margin-top:clamp(20px,2vw,32px);font-weight:500;font-size:clamp(40px,5.4vw,92px);letter-spacing:-.045em;line-height:1;max-width:14ch}
+.cta__para{margin-top:clamp(18px,2vw,28px);max-width:40ch;color:rgba(255,255,255,.86)}
+.cta__btn{margin-top:clamp(28px,3vw,44px)}
+.cta__emblem{position:absolute;left:50%;top:50%;width:clamp(420px,52vw,820px);margin-left:calc(clamp(420px,52vw,820px) / -2);margin-top:calc(clamp(420px,52vw,820px) / -2);opacity:.1;z-index:-1;pointer-events:none}
+.cta__dots{position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px);background-size:24px 24px}
+.magnetic{display:inline-block}
+
+/* ---------- footer ---------- */
+.footer{background:var(--ink);color:var(--white);padding:clamp(72px,8vw,130px) 0 clamp(24px,3vw,48px);overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px);background-size:24px 24px}
+.footer__top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px var(--gut)}
+.footer__legal{color:var(--on-ink-muted);line-height:1.6}
+.footer__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) var(--gut)}
+.footer__col h2{color:var(--on-ink-muted);margin-bottom:16px}
+.footer__col li,.footer__col a{font-weight:500;font-size:clamp(20px,1.7vw,28px);letter-spacing:-.025em;line-height:1.3}
+.footer__col a{position:relative;display:inline-block;padding-block:3px}
+.footer__col a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.footer__col a:hover::after{transform:scaleX(1);transform-origin:left}
+.footer__mark{margin-top:clamp(72px,9vw,140px);overflow:hidden}
+.footer__mark img{width:100%;height:auto}
+.footer__bar{margin-top:clamp(20px,2vw,32px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--on-ink-muted)}
+.footer__bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--white)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav__links{display:none}
+}
+@media (max-width:900px){
+  .nav__btns{display:none}
+  .nav__burger{display:block}
+  .nav__bar{height:56px;padding:0 6px 0 18px}
+  .nav.is-compact .nav__bar{max-width:none}
+  .hero{flex-direction:column;height:auto;min-height:0}
+  .side{min-height:max(48svh,390px);padding-bottom:32px}
+  .side__visual{top:21%;bottom:29%}
+  .side__tags,.side__label{display:none}
+  .side__go{bottom:32px}
+  .side__title{font-size:clamp(44px,12vw,64px)}
+  .side__visual-in{max-height:280px}
+  .side--export .side__visual-in{width:min(80%,400px)}
+  .ring{display:none}
+  .hero__emblem{left:10%;top:10%;width:80%}
+  .about__grid{grid-template-columns:1fr}
+  .pframe{grid-template-columns:1fr}
+  .pbox + .pbox{border-left:1px solid var(--line);border-top:0}
+  .footer__top{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .pslide__bottom{padding-right:0;padding-bottom:76px}
+  .pnav{right:auto;left:clamp(28px,4vw,60px)}
+  .footer__cols{grid-template-columns:1fr 1fr}
+  .side__label .mono:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  .ring,.mapcard__grid-in,.ping,.caret{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__half loader__half--top"></div>
+  <div class="loader__half loader__half--bot"></div>
+  <div class="loader__inner">
+    <img class="loader__emblem" src="assets/emblem.png" width="580" height="557" alt="" decoding="async" fetchpriority="high">
+    <div class="loader__count"><b>000</b> / 100</div>
+    <div class="loader__line"><i></i></div>
+  </div>
+</div>
+
+<header class="nav on-ink" id="nav">
+  <div class="nav__bar">
+    <a class="nav__brand" href="#top" aria-label="NEXORA International Trading LLC, back to top">
+      <img src="assets/wordmark.png" width="122" height="26" alt="NEXORA" decoding="async">
+    </a>
+    <nav class="nav__right" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a class="nav__link" href="#about"><span class="nav__label">About</span></a></li>
+        <li><a class="nav__link" href="#products"><span class="nav__label">Products</span></a></li>
+      </ul>
+      <div class="nav__btns">
+        <a class="nbtn nbtn--green" href="#contact"><span data-t="Contact">Contact</span></a>
+      </div>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="menu on-ink" id="menu" aria-hidden="true">
+  <nav class="menu__links" aria-label="Mobile">
+    <a href="#about"><span><small>[01]</small>About</span></a>
+    <a href="#products"><span><small>[02]</small>Products</span></a>
+    <a href="#contact"><span><small>[03]</small>Contact</span></a>
+  </nav>
+  <div class="menu__foot mono"><span>NEXORA LLC</span><span>Import / Export</span></div>
+</div>
+
+<main id="main" tabindex="-1">
+  <!-- Hero: split screen -->
+  <!-- Statement / H1 -->
+  <section class="statement wrap" id="top" aria-labelledby="st-title">
+    <p class="eyebrow">[00] — International Trading LLC</p>
+    <h1 class="st__h1" id="st-title"><span class="st__lead">A Next Aura of Global</span> <span class="st__accent"><span class="st__ghost" aria-hidden="true">Freshness</span><span class="st__typed"><span class="st__t">Freshness</span><i class="caret" aria-hidden="true"></i></span></span></h1>
+    <p class="st__para">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+    <div class="st__btns">
+      <a class="btn" href="#contact"><span class="btn__label">Contact</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn btn--ghost" href="#products"><span class="btn__label">Products</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </section>
+
+  <section class="hero" id="trade" aria-label="Import and export">
+    <a class="side side--import on-ink" href="#about">
+      <span class="side__spot" aria-hidden="true"></span>
+      <span class="side__label"><span class="mono">[ IMP—01 ] Inbound</span><span class="mono">N 25.20° / E 55.27°</span></span>
+      <span class="side__visual" aria-hidden="true">
+        <span class="side__visual-in">
+          <svg class="xray" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".5"><circle cx="100" cy="100" r="98"/><ellipse cx="100" cy="100" rx="24" ry="98"/><ellipse cx="100" cy="100" rx="50" ry="98"/><ellipse cx="100" cy="100" rx="76" ry="98"/><line x1="2" y1="100" x2="198" y2="100"/><line x1="8.5" y1="65" x2="191.5" y2="65"/><line x1="8.5" y1="135" x2="191.5" y2="135"/><line x1="31.4" y1="30" x2="168.6" y2="30"/><line x1="31.4" y1="170" x2="168.6" y2="170"/></svg>
+          <svg class="ring" viewBox="0 0 200 200">
+            <defs><path id="ringPath" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".5" stroke-dasharray="1.5 3"/>
+            <text><textPath href="#ringPath" textLength="575" lengthAdjust="spacing">NEXORA · GLOBAL FRESHNESS · NEXORA · GLOBAL FRESHNESS · </textPath></text>
+          </svg>
+          <img class="hero__emblem" src="assets/emblem.png" width="580" height="557" alt="" decoding="async" fetchpriority="high">
+        </span>
+      </span>
+      <span class="side__title">Import</span>
+      <span class="side__tags"><span class="tag">Sourcing</span><span class="tag">Inbound lorem</span></span>
+      <span class="side__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      <span class="side__dim" aria-hidden="true"></span>
+    </a>
+    <a class="side side--export" href="#products">
+      <span class="side__spot" aria-hidden="true"></span>
+      <span class="side__label"><span class="mono">[ EXP—02 ] Outbound</span><span class="mono">Global / 24H</span></span>
+      <span class="side__visual" aria-hidden="true">
+        <span class="side__visual-in">
+          <svg class="crates" viewBox="0 0 400 300" stroke-linejoin="round">
+            <g font-family="Geist Mono, monospace" font-size="9" letter-spacing="1">
+              <rect x="74" y="48" width="112" height="84" fill="#120f08" stroke="#2a2a2a" stroke-width="2"/>
+              <path d="M74 76h112M74 104h112" stroke="#2a2a2a" stroke-width="2"/>
+              <rect x="96" y="82" width="68" height="16" fill="#fff"/><text x="102" y="93" fill="#120f08">NXR·03</text>
+              <rect x="208" y="96" width="110" height="70" fill="#ffffff" stroke="#120f08" stroke-width="2"/>
+              <path d="M208 96l110 70M318 96L208 166" stroke="#120f08" stroke-width="1.5" opacity=".45"/>
+              <rect x="38" y="132" width="160" height="126" fill="#017b03" stroke="#120f08" stroke-width="2"/>
+              <path d="M38 174h160M38 216h160" stroke="#120f08" stroke-width="2"/>
+              <rect x="58" y="186" width="74" height="18" fill="#fff"/><text x="65" y="198" fill="#120f08">NXR·01</text>
+              <g fill="none" stroke="#120f08" stroke-width="2"><path d="M168 246v-56"/><path d="M168 204c-8-2-11-8-11-14 7 1 11 6 11 14zM168 204c8-2 11-8 11-14-7 1-11 6-11 14zM168 222c-8-2-11-8-11-14 7 1 11 6 11 14zM168 222c8-2 11-8 11-14-7 1-11 6-11 14z"/></g>
+              <rect x="204" y="166" width="160" height="92" fill="#017b03" stroke="#006401" stroke-width="2"/>
+              <path d="M204 196h160M204 226h160" stroke="#006401" stroke-width="2"/>
+              <rect x="222" y="202" width="74" height="18" fill="#fff"/><text x="229" y="214" fill="#120f08">NXR·02</text>
+              <rect x="24" y="258" width="352" height="12" fill="#120f08"/>
+              <rect x="34" y="270" width="26" height="12" fill="#120f08"/><rect x="187" y="270" width="26" height="12" fill="#120f08"/><rect x="340" y="270" width="26" height="12" fill="#120f08"/>
+            </g>
+          </svg>
+        </span>
+      </span>
+      <span class="side__title">Export</span>
+      <span class="side__tags"><span class="tag">Logistics</span><span class="tag">Outbound lorem</span></span>
+      <span class="side__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      <span class="side__dim" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- Angled marquee -->
+  <div class="ticks" role="marquee" aria-label="NEXORA — A Next Aura of Global Freshness — Import — Export — International Trading">
+    <div class="band band--a" aria-hidden="true"><div class="band__track">
+      <div class="band__group">
+        <span>NEXORA</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>A Next Aura of Global Freshness</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>Import</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>Export</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>International Trading</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+      </div>
+    </div></div>
+    <div class="band band--b" aria-hidden="true"><div class="band__track">
+      <div class="band__group">
+        <span>Import</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>Export</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>International Trading</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>NEXORA</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+        <span>A Next Aura of Global Freshness</span><svg class="band__star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 7 7.4.6-5.6 4.9 1.7 7.3L12 17.4l-6.6 3.9 1.7-7.3L1.5 9.1l7.4-.6z"/></svg>
+      </div>
+    </div></div>
+  </div>
+
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="pframe">
+        <div class="pbox">
+          <span class="sq sq--t" aria-hidden="true"></span><span class="sq sq--b" aria-hidden="true"></span>
+          <p class="eyebrow">[01] — Products</p>
+          <h2 class="sr-only" id="products-title">Products</h2>
+          <div class="plist" role="tablist" aria-label="Products">
+            <button class="ptab" role="tab" id="pt-1" aria-controls="ps-1" aria-selected="true" tabindex="0">Lorem ipsum<span class="ptab__n">01</span></button>
+            <button class="ptab" role="tab" id="pt-2" aria-controls="ps-2" aria-selected="false" tabindex="-1">Dolor sit amet<span class="ptab__n">02</span></button>
+            <button class="ptab" role="tab" id="pt-3" aria-controls="ps-3" aria-selected="false" tabindex="-1">Consectetur<span class="ptab__n">03</span></button>
+            <button class="ptab" role="tab" id="pt-4" aria-controls="ps-4" aria-selected="false" tabindex="-1">Adipiscing elit<span class="ptab__n">04</span></button>
+          </div>
+        </div>
+        <div class="pbox pbox--stage">
+          <span class="sq sq--t" aria-hidden="true"></span><span class="sq sq--b" aria-hidden="true"></span>
+          <article class="pslide" id="ps-1" role="tabpanel" aria-labelledby="pt-1">
+            <div class="pslide__top"><span class="mono pcount">01 / 04</span><span class="pslide__tags"><span class="tag">Import</span><span class="tag">Export</span></span></div>
+            <svg class="pslide__motif" viewBox="0 0 64 64" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 60V14" stroke="#120f08"/><g fill="#017b03" stroke="#120f08"><ellipse cx="25" cy="22" rx="4" ry="7" transform="rotate(-30 25 22)"/><ellipse cx="39" cy="22" rx="4" ry="7" transform="rotate(30 39 22)"/><ellipse cx="25" cy="34" rx="4" ry="7" transform="rotate(-30 25 34)"/><ellipse cx="39" cy="34" rx="4" ry="7" transform="rotate(30 39 34)"/><ellipse cx="25" cy="46" rx="4" ry="7" transform="rotate(-30 25 46)"/><ellipse cx="39" cy="46" rx="4" ry="7" transform="rotate(30 39 46)"/><ellipse cx="32" cy="10" rx="3.5" ry="6.5"/></g></svg>
+            <div class="pslide__bottom"><div><h3 class="h3">Lorem ipsum</h3><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab.</p><p class="mono pslide__specs">Lorem / Ipsum<br>Dolor sit / 24 amet</p></div></div>
+          </article>
+          <article class="pslide" id="ps-2" role="tabpanel" aria-labelledby="pt-2" hidden>
+            <div class="pslide__top"><span class="mono pcount">02 / 04</span><span class="pslide__tags"><span class="tag">Import</span><span class="tag">Lorem</span></span></div>
+            <svg class="pslide__motif" viewBox="0 0 64 64" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 54C10 26 28 10 56 8c0 30-16 46-46 46z" fill="#017b03" stroke="#006401"/><path d="M10 54L42 22M24 40h12M30 34V22" stroke="#fff"/></svg>
+            <div class="pslide__bottom"><div><h3 class="h3">Dolor sit amet</h3><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab.</p><p class="mono pslide__specs">Consectetur / Elit<br>Sed do / 12 tempor</p></div></div>
+          </article>
+          <article class="pslide" id="ps-3" role="tabpanel" aria-labelledby="pt-3" hidden>
+            <div class="pslide__top"><span class="mono pcount">03 / 04</span><span class="pslide__tags"><span class="tag">Export</span><span class="tag">Lorem</span></span></div>
+            <svg class="pslide__motif" viewBox="0 0 64 64" fill="none" stroke="#120f08" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="rgba(1,123,3,.08)"/><ellipse cx="32" cy="32" rx="8" ry="28"/><ellipse cx="32" cy="32" rx="18" ry="28"/><path d="M4 32h56M8 18h48M8 46h48"/></svg>
+            <div class="pslide__bottom"><div><h3 class="h3">Consectetur</h3><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab.</p><p class="mono pslide__specs">Ut enim / Minim<br>Veniam / 48 quis</p></div></div>
+          </article>
+          <article class="pslide" id="ps-4" role="tabpanel" aria-labelledby="pt-4" hidden>
+            <div class="pslide__top"><span class="mono pcount">04 / 04</span><span class="pslide__tags"><span class="tag">Export</span><span class="tag">Import</span></span></div>
+            <svg class="pslide__motif" viewBox="0 0 64 64" fill="none" stroke="#120f08" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 20l24-12 24 12v26L32 58 8 46z" fill="#017b03"/><path d="M8 20l24 12 24-12M32 32v26"/><path d="M20 14l24 12v10" stroke="#120f08"/></svg>
+            <div class="pslide__bottom"><div><h3 class="h3">Adipiscing elit</h3><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab.</p><p class="mono pslide__specs">Nostrud / Ullamco<br>Laboris / 06 nisi</p></div></div>
+          </article>
+          <div class="sqpair pnav">
+            <button class="sqbtn sqbtn--prev" type="button" aria-label="Previous product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 12H4M10 6l-6 6 6 6"/></svg></button>
+            <button class="sqbtn sqbtn--next" type="button" aria-label="Next product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 12h17M14 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <!-- About -->
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <div class="about__grid">
+      <div class="about__copy">
+        <p class="eyebrow">[02] — About</p>
+        <h2 class="h2 about__h2" id="about-title">Lorem ipsum dolor sit amet consectetur.</h2>
+        <div class="acc">
+          <div class="acc__item is-open">
+            <h3><button class="acc__btn h3" type="button" aria-expanded="true" aria-controls="acc-1" id="acc-b1">Import<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-1" role="region" aria-labelledby="acc-b1"><div><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3><button class="acc__btn h3" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-b2">Export<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-2" role="region" aria-labelledby="acc-b2"><div><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <h3><button class="acc__btn h3" type="button" aria-expanded="false" aria-controls="acc-3" id="acc-b3">Lorem ipsum<span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="acc-3" role="region" aria-labelledby="acc-b3"><div><p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt neque.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapcard bevel-tl" aria-hidden="true">
+        <span class="mapcard__dots"></span>
+        <div class="mapcard__grid">
+          <svg viewBox="0 0 200 200" fill="none">
+            <g class="mapcard__grid-in" stroke="rgba(255,255,255,.28)" stroke-width=".5"><circle cx="100" cy="100" r="98"/><ellipse cx="100" cy="100" rx="24" ry="98"/><ellipse cx="100" cy="100" rx="50" ry="98"/><ellipse cx="100" cy="100" rx="76" ry="98"/><line x1="2" y1="100" x2="198" y2="100"/><line x1="8.5" y1="65" x2="191.5" y2="65"/><line x1="8.5" y1="135" x2="191.5" y2="135"/><line x1="31.4" y1="30" x2="168.6" y2="30"/><line x1="31.4" y1="170" x2="168.6" y2="170"/></g>
+            <g stroke="#ffffff" stroke-width=".9" stroke-dasharray="2 2.5"><path d="M58 78Q92 40 128 70"/><path d="M128 70Q150 104 138 140"/><path d="M58 78Q66 128 96 150"/></g>
+            <g fill="#017b03"><circle cx="58" cy="78" r="2.6"/><circle cx="128" cy="70" r="2.6"/><circle cx="138" cy="140" r="2.6"/><circle cx="96" cy="150" r="2.6"/></g>
+            <g fill="none" stroke="#ffffff" stroke-width=".8"><circle class="ping" cx="58" cy="78" r="2.6"/><circle class="ping" cx="128" cy="70" r="2.6" style="animation-delay:.8s"/><circle class="ping" cx="138" cy="140" r="2.6" style="animation-delay:1.6s"/></g>
+          </svg>
+        </div>
+        <span class="mapcard__lbl mapcard__lbl--tl mono">[ Route map ]</span>
+        <span class="mapcard__lbl mapcard__lbl--bl mono">N 25.20° / E 55.27°</span>
+        <span class="mapcard__lbl mapcard__lbl--br mono">04 / Lanes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="cta" id="contact" aria-labelledby="cta-title">
+    <div class="cta__scale">
+      <div class="cta__block bevel-br on-ink">
+        <span class="cta__dots" aria-hidden="true"></span>
+        <img class="cta__emblem" src="assets/emblem.png" width="580" height="557" alt="" decoding="async" loading="lazy">
+        <p class="eyebrow">[03] — Contact</p>
+        <h2 class="cta__title" id="cta-title">Lorem ipsum dolor sit amet</h2>
+        <p class="cta__para">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni.</p>
+        <span class="magnetic cta__btn"><a class="btn btn--ink" href="mailto:hello@example.com"><span class="btn__label">Contact</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer on-ink">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__legal mono">© 2026 NEXORA International Trading LLC<br>A Next Aura of Global Freshness</p>
+      <div class="footer__cols">
+        <div class="footer__col"><h2 class="mono">Find us</h2><ul><li>Lorem ipsum 12,</li><li>Dolor sit amet,</li><li>Consectetur 0000</li></ul></div>
+        <div class="footer__col"><h2 class="mono">Connect</h2><ul><li><a href="#top">LinkedIn</a></li><li><a href="#top">Instagram</a></li><li><a href="mailto:hello@example.com">Email</a></li></ul></div>
+        <nav class="footer__col" aria-labelledby="f-nav"><h2 class="mono" id="f-nav">Navigate</h2><ul><li><a href="#about">About</a></li><li><a href="#products">Products</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+        <div class="footer__col"><h2 class="mono">Trade</h2><ul><li>Import</li><li>Export</li><li>Lorem ipsum</li></ul></div>
+      </div>
+    </div>
+    <div class="footer__mark"><img src="assets/wordmark.png" width="1122" height="240" alt="" decoding="async" loading="lazy"></div>
+    <div class="footer__bar mono">
+      <span>© 2026 NEXORA INTERNATIONAL TRADING LLC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const loader = $('.loader');
+  const nav = $('#nav');
+  const burger = $('.nav__burger');
+  const menu = $('#menu');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  const hasSplit = hasGsap && !!window.SplitText;
+  let lenis = null;
+
+  const removeLoader = () => {
+    root.classList.remove('is-loading');
+    if (loader && loader.parentNode) loader.remove();
+  };
+
+  if (!hasGsap) { removeLoader(); initBasics(); return; }
+
+  const plugins = [ScrollTrigger];
+  if (window.SplitText) plugins.push(SplitText);
+  if (window.ScrambleTextPlugin) plugins.push(ScrambleTextPlugin);
+  gsap.registerPlugin(...plugins);
+  window.scrollTo(0, 0);
+
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+
+  initBasics();
+
+  if (reduce) { removeLoader(); initReduced(); return; }
+
+  /* ---------- initial hero states (JS only, under the loader) ---------- */
+  gsap.set('.nav__bar', { yPercent: -160, autoAlpha: 0 });
+  gsap.set('.side__visual-in', { scale: 1.15, autoAlpha: 0 });
+  gsap.set(['.side__label', '.side__go'], { autoAlpha: 0, y: 14 });
+  gsap.set('.side .tag', { autoAlpha: 0, y: 18 });
+  if (!hasSplit) gsap.set('.side__title', { autoAlpha: 0, y: 40 });
+
+  /* ---------- loader ---------- */
+  let heroTl = null, stTl = null, introStarted = false, heroPlayed = false, heroArmed = false, stWords = null;
+  const titleAnims = new Map();
+  const counter = $('.loader__count b');
+  const count = { v: 0 };
+  const loaderTl = gsap.timeline({ onComplete: removeLoader });
+  loaderTl
+    .from('.loader__emblem', { autoAlpha: 0, scale: .85, duration: .6, ease: 'expo.out' }, 0)
+    .to(count, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { counter.textContent = String(Math.round(count.v)).padStart(3, '0'); } }, 0)
+    .to('.loader__line i', { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0)
+    .to('.loader__inner', { autoAlpha: 0, y: -12, duration: .3, ease: 'power2.in' }, 1.45)
+    .addLabel('split', 1.7)
+    .to('.loader__half--top', { yPercent: -100, duration: .9, ease: 'expo.inOut' }, 'split')
+    .to('.loader__half--bot', { yPercent: 100, duration: .9, ease: 'expo.inOut' }, 'split')
+    .call(() => { root.classList.remove('is-loading'); playHero(); }, null, 'split+=0.4');
+
+  function playHero() {
+    if (introStarted) return;
+    introStarted = true;
+    gsap.to('.nav__bar', { yPercent: 0, autoAlpha: 1, duration: 1, ease: 'expo.out', delay: .15 });
+    if (stTl) stTl.play();
+    armHero();
+    if (lenis) lenis.start();
+  }
+  setTimeout(() => {
+    if (loader && document.body.contains(loader)) { loaderTl.progress(1); removeLoader(); playHero(); }
+  }, 3500);
+
+  const fontsReady = Promise.race([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    new Promise(r => setTimeout(r, 1200))
+  ]);
+  fontsReady.then(() => { buildHero(); buildScroll(); ScrollTrigger.refresh(); });
+
+  function buildHero() {
+    heroTl = gsap.timeline({ paused: true });
+    if (hasSplit) {
+      $$('.side__title').forEach(el => {
+        SplitText.create(el, {
+          type: 'lines,words,chars', mask: 'lines', autoSplit: true,
+          onSplit(self) {
+            const t = gsap.from(self.chars, { yPercent: 110, duration: 1.0, ease: 'power4.out', stagger: .018, paused: !heroPlayed });
+            titleAnims.set(el, t);
+            return t;
+          }
+        });
+      });
+      heroTl.call(() => { heroPlayed = true; titleAnims.forEach(t => t.play()); }, null, .2);
+    } else {
+      heroTl.to('.side__title', { autoAlpha: 1, y: 0, duration: 1, ease: 'power4.out', stagger: .1 }, .2);
+    }
+    heroTl
+      .to('.side__visual-in', { scale: 1, autoAlpha: 1, duration: 1.6, ease: 'expo.out', stagger: .12 }, 0)
+      .to('.side__label', { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .1 }, .35)
+      .to('.side .tag', { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .06 }, .5)
+      .to('.side__go', { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .1 }, .6);
+    armHero();
+  }
+  function armHero() {
+    if (!heroTl || !introStarted || heroArmed) return;
+    heroArmed = true;
+    ScrollTrigger.create({ trigger: '.hero', start: 'top 80%', once: true, onEnter: () => heroTl.play() });
+  }
+
+  function buildScroll() {
+    const mm = gsap.matchMedia();
+    mm.add({ isDesktop: '(min-width: 901px)', canHover: '(hover: hover) and (pointer: fine)' }, ctx => {
+      const { isDesktop, canHover } = ctx.conditions;
+
+      // hero visual parallax
+      gsap.to('.side__visual', {
+        yPercent: -14, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+      if (isDesktop) {
+        gsap.to('.hero__emblem', { rotate: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top bottom', end: 'bottom top', scrub: true } });
+      }
+
+      if (isDesktop && canHover) {
+        const offs = [];
+        $$('.side').forEach(side => {
+          const spot = $('.side__spot', side);
+          const xTo = gsap.quickTo(spot, 'x', { duration: .6, ease: 'power3.out' });
+          const yTo = gsap.quickTo(spot, 'y', { duration: .6, ease: 'power3.out' });
+          const enter = e => { const r = side.getBoundingClientRect(); gsap.set(spot, { x: e.clientX - r.left, y: e.clientY - r.top }); };
+          const move = e => { const r = side.getBoundingClientRect(); xTo(e.clientX - r.left); yTo(e.clientY - r.top); };
+          side.addEventListener('pointerenter', enter);
+          side.addEventListener('pointermove', move);
+          offs.push(() => { side.removeEventListener('pointerenter', enter); side.removeEventListener('pointermove', move); });
+        });
+
+        const mag = $('.magnetic');
+        const mx = gsap.quickTo(mag, 'x', { duration: .6, ease: 'power3.out' });
+        const my = gsap.quickTo(mag, 'y', { duration: .6, ease: 'power3.out' });
+        const mMove = e => { const r = mag.getBoundingClientRect(); mx((e.clientX - (r.left + r.width / 2)) * .35); my((e.clientY - (r.top + r.height / 2)) * .45); };
+        const mLeave = () => gsap.to(mag, { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.4)', overwrite: true });
+        mag.addEventListener('pointermove', mMove);
+        mag.addEventListener('pointerleave', mLeave);
+        offs.push(() => { mag.removeEventListener('pointermove', mMove); mag.removeEventListener('pointerleave', mLeave); });
+
+        if (window.ScrambleTextPlugin) {
+          $$('.nav__link').forEach(link => {
+            const label = $('.nav__label', link); const text = label.textContent;
+            const h = () => gsap.to(label, { duration: .6, overwrite: true, scrambleText: { text, chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', speed: .9, revealDelay: .1 } });
+            link.addEventListener('mouseenter', h);
+            offs.push(() => link.removeEventListener('mouseenter', h));
+          });
+        }
+        return () => offs.forEach(f => f());
+      }
+    });
+
+    /* Statement: lead words rise, then the accent types in */
+    const typed = $('.st__t');
+    const word = typed.textContent;
+    stTl = gsap.timeline({ paused: !introStarted });
+    stTl.from('.statement .eyebrow', { autoAlpha: 0, y: 14, duration: .7, ease: 'power3.out' }, 0);
+    if (hasSplit) {
+      SplitText.create('.st__lead', {
+        type: 'lines,words', mask: 'lines', autoSplit: true,
+        onSplit(self) { const t = gsap.from(self.words, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .05, paused: true }); stTl.call(() => t.play(), null, 0); if (stTl.progress() > 0) t.progress(1); return t; }
+      });
+    }
+    typed.textContent = '';
+    const tw = { n: 0 };
+    stTl.to(tw, { n: word.length, duration: word.length * .075, ease: 'none', onUpdate: () => { typed.textContent = word.slice(0, Math.round(tw.n)); } }, .55);
+    stTl.from(['.st__para', '.st__btns .btn'], { autoAlpha: 0, y: 24, duration: .9, ease: 'power3.out', stagger: .08 }, .7);
+
+    /* Angled marquee bands, velocity coupled */
+    const speed = { v: 1 };
+    const bands = $$('.band__track').map((track, i) => {
+      track.appendChild(track.firstElementChild.cloneNode(true));
+      return { set: gsap.quickSetter(track, 'xPercent'), x: i ? -25 : 0, dir: i ? -1 : 1, wrap: gsap.utils.wrap(-50, 0) };
+    });
+    gsap.ticker.add((t, dt) => {
+      bands.forEach(b => { b.x = b.wrap(b.x - (50 / 26000) * dt * speed.v * b.dir); b.set(b.x); });
+    });
+    ScrollTrigger.create({
+      trigger: '.ticks', start: 'top bottom', end: 'bottom top',
+      onUpdate(self) {
+        const dir = self.direction;
+        const m = gsap.utils.clamp(1, 5, Math.abs(self.getVelocity()) / 220);
+        gsap.to(speed, { v: m * dir, duration: .25, ease: 'power2.out', overwrite: true, onComplete: () => gsap.to(speed, { v: dir, duration: 1.4, ease: 'power2.out' }) });
+      }
+    });
+    gsap.fromTo('.band--a', { xPercent: -3 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: '.ticks', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.band--b', { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger: { trigger: '.ticks', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    /* About */
+    const aTl = gsap.timeline({ scrollTrigger: { trigger: '.about', start: 'top 72%' } });
+    aTl.from('.about .eyebrow', { autoAlpha: 0, x: -16, duration: .8, ease: 'power3.out' }, 0)
+       .from('.acc__item', { autoAlpha: 0, y: 30, duration: .9, ease: 'power3.out', stagger: .1 }, .35)
+       .from('.mapcard', { autoAlpha: 0, y: 60, duration: 1.3, ease: 'expo.out' }, .1)
+       .from('.mapcard__lbl', { autoAlpha: 0, y: 10, duration: .6, ease: 'power3.out', stagger: .08 }, .7);
+    if (hasSplit) {
+      SplitText.create('.about__h2', {
+        type: 'lines,words', mask: 'lines', autoSplit: true,
+        onSplit(self) { return gsap.from(self.words, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .04, scrollTrigger: { trigger: '.about', start: 'top 72%' } }); }
+      });
+    }
+    gsap.fromTo('.mapcard__grid', { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.mapcard', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    /* Products */
+    const pTl = gsap.timeline({ scrollTrigger: { trigger: '.pframe', start: 'top 78%' } });
+    pTl.from('.pbox', { autoAlpha: 0, y: 50, duration: 1.1, ease: 'expo.out', stagger: .12 }, 0)
+       .from('.pframe .sq', { scale: 0, duration: .6, ease: 'back.out(3)', stagger: .06 }, .5)
+       .from('.ptab', { autoAlpha: 0, x: -20, duration: .7, ease: 'power3.out', stagger: .07 }, .4)
+       .from('.pslide:not([hidden]) .pslide__motif', { autoAlpha: 0, scale: .8, rotate: -10, duration: 1.2, ease: 'expo.out' }, .4);
+
+    /* CTA */
+    gsap.fromTo('.cta__scale', { scale: .94 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'top 20%', scrub: true } });
+    gsap.fromTo('.cta__emblem', { rotate: -16, scale: .9 }, { rotate: 6, scale: 1.05, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } });
+    const cTl = gsap.timeline({ scrollTrigger: { trigger: '.cta__block', start: 'top 65%' } });
+    cTl.from('.cta__block .eyebrow', { autoAlpha: 0, y: 14, duration: .8, ease: 'power3.out' }, 0)
+       .from(['.cta__para', '.cta__btn'], { autoAlpha: 0, y: 24, duration: .9, ease: 'power3.out', stagger: .1 }, .5);
+    if (hasSplit) {
+      SplitText.create('.cta__title', {
+        type: 'lines,words,chars', mask: 'lines', autoSplit: true,
+        onSplit(self) { return gsap.from(self.chars, { yPercent: 115, duration: 1, ease: 'power4.out', stagger: .018, scrollTrigger: { trigger: '.cta__block', start: 'top 65%' } }); }
+      });
+    }
+
+    /* Footer */
+    gsap.from('.footer__legal, .footer__col', { autoAlpha: 0, y: 26, duration: .9, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: '.footer', start: 'top 80%' } });
+    gsap.fromTo('.footer__mark img', { yPercent: 80 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.footer__mark', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  }
+
+  function initReduced() {
+    ['.statement', '.about__copy', '.mapcard', '.pframe', '.cta__block', '.footer__top'].forEach(sel => $$(sel).forEach(el => {
+      gsap.from(el, { autoAlpha: 0, duration: .6, ease: 'none', scrollTrigger: { trigger: el, start: 'top 90%' } });
+    }));
+  }
+
+  /* ---------- shared: nav, menu, anchors, accordion, product tabs ---------- */
+  function initBasics() {
+    const onScroll = y => nav.classList.toggle('is-compact', y > 80);
+    if (lenis) lenis.on('scroll', e => onScroll(e.scroll));
+    else window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
+    onScroll(window.scrollY);
+
+    // mobile menu
+    let menuTl = null;
+    if (hasGsap && !reduce) {
+      menuTl = gsap.timeline({ paused: true })
+        .set(menu, { visibility: 'visible' })
+        .to(menu, { opacity: 1, duration: .35, ease: 'power2.out' })
+        .from('.menu__links a span', { yPercent: 110, duration: .8, ease: 'expo.out', stagger: .07 }, .1)
+        .from('.menu__foot', { opacity: 0, duration: .4 }, .35);
+    }
+    const setMenu = open => {
+      root.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.setAttribute('aria-hidden', String(!open));
+      if (menuTl) { open ? menuTl.timeScale(1).play() : menuTl.timeScale(1.6).reverse(); }
+      else { menu.style.visibility = open ? 'visible' : 'hidden'; menu.style.opacity = open ? 1 : 0; }
+      if (lenis) open ? lenis.stop() : lenis.start();
+      if (open) setTimeout(() => { const f = $('.menu__links a'); f && f.focus(); }, 60);
+    };
+    burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger.focus(); }
+    });
+    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches && root.classList.contains('menu-open')) setMenu(false); });
+
+    // anchors through Lenis
+    $$('a[href^="#"]').forEach(a => {
+      if (a.classList.contains('skip-link')) return;
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        const target = id === '#top' ? 0 : $(id);
+        if (target === null) return;
+        e.preventDefault();
+        if (root.classList.contains('menu-open')) setMenu(false);
+        if (lenis) { lenis.start(); lenis.scrollTo(target, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4) }); }
+        else {
+          const y = target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+        }
+        if (target !== 0) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      });
+    });
+
+    // accordion (one open at a time)
+    const accBtns = $$('.acc__btn');
+    accBtns.forEach(btn => btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      accBtns.forEach(b => { b.setAttribute('aria-expanded', 'false'); b.closest('.acc__item').classList.remove('is-open'); });
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.closest('.acc__item').classList.toggle('is-open', !open);
+      if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 650);
+    }));
+
+    // product tabs
+    const tabs = $$('.ptab');
+    const slides = $$('.pslide');
+    let current = 0, busy = false;
+    const show = (next, dir = 1) => {
+      next = (next + tabs.length) % tabs.length;
+      if (next === current || busy) return;
+      const from = slides[current], to = slides[next];
+      tabs[current].setAttribute('aria-selected', 'false'); tabs[current].tabIndex = -1;
+      tabs[next].setAttribute('aria-selected', 'true'); tabs[next].tabIndex = 0;
+      current = next;
+      if (!hasGsap || reduce) { from.hidden = true; to.hidden = false; return; }
+      busy = true;
+      const parts = s => [$('.pslide__top', s), $('.pslide__motif', s), $('.pslide__bottom', s)];
+      gsap.timeline({ onComplete: () => { busy = false; } })
+        .to(parts(from), { autoAlpha: 0, x: -40 * dir, duration: .35, ease: 'power2.in', stagger: .04 })
+        .add(() => { from.hidden = true; gsap.set(parts(from), { clearProps: 'all' }); to.hidden = false; })
+        .from(parts(to)[0], { autoAlpha: 0, x: 40 * dir, duration: .7, ease: 'expo.out' })
+        .from(parts(to)[1], { autoAlpha: 0, x: 60 * dir, rotate: 12 * dir, scale: .85, duration: 1, ease: 'expo.out' }, '<.05')
+        .from(parts(to)[2], { autoAlpha: 0, x: 40 * dir, duration: .8, ease: 'expo.out' }, '<.08');
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i, i > current ? 1 : -1));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); show(current + 1, 1); tabs[current].focus(); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1, -1); tabs[current].focus(); }
+      });
+    });
+    $('.sqbtn--prev').addEventListener('click', () => show(current - 1, -1));
+    $('.sqbtn--next').addEventListener('click', () => show(current + 1, 1));
+  }
+})();
+</script>
+</body>
+</html>
