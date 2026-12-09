@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- NAV ---------- */
 .nav{position:fixed;top:20px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
-.nav__bar{pointer-events:auto;width:min(1160px,calc(100% - 2*var(--pad)));height:56px;background:rgba(10,10,10,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px;color:#fff}
+.nav__bar{pointer-events:auto;width:min(1160px,calc(100% - 2*var(--pad)));height:60px;background:#fff;border:1px solid #e6e6e6;box-shadow:0 6px 24px rgba(0,0,0,.08);border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;color:var(--ink)}
 .nav__logo{display:flex;align-items:center;gap:10px}.nav__logo img{height:28px;width:auto}.nav__logo img.em{height:38px}
 .nav__links{display:flex;align-items:center;gap:28px}
 .nav__links a{position:relative;transition:opacity .2s}
@@ -45,11 +45,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav__links a.is-active::before{content:"";position:absolute;left:-14px;top:50%;width:7px;height:7px;margin-top:-4px;background:var(--green)}
 .nbtn{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:2px}
 .nbtn--green{background:var(--green);color:#fff}
-.nbtn--dark{background:#262626;color:#fff}
+.nbtn--dark{background:var(--ink);color:#fff}
 .nav__links .nbtn:hover{opacity:1;filter:brightness(1.15)}
 .nav__btns{display:flex;gap:6px;margin-left:4px}
 .burger{display:none;width:40px;height:40px;position:relative}
-.burger span{position:absolute;left:10px;right:10px;height:1.5px;background:#fff;transition:transform .35s,top .35s}
+.burger span{position:absolute;left:10px;right:10px;height:1.5px;background:var(--ink);transition:transform .35s,top .35s}
 .burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px}
 .menu-open .burger span:nth-child(1){top:20px;transform:rotate(45deg)}
 .menu-open .burger span:nth-child(2){top:20px;transform:rotate(-45deg)}
@@ -155,8 +155,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fcol a{transition:color .25s}
 .fcol a:hover{color:var(--green-hi)}
 .fcol p{max-width:300px}
-.fwm{max-width:1380px;margin:130px auto 0;overflow:hidden}
-.fwm img{width:100%;height:auto}
+.fwm{max-width:1380px;margin:110px auto 0;overflow:hidden;background:#fff;display:flex;justify-content:center;padding:clamp(30px,5vw,70px) 20px}
+.fwm img{width:min(560px,100%);height:auto}
 .flegal{max-width:1380px;margin:30px auto 0;display:flex;justify-content:space-between;color:#777;border-top:1px solid #222;padding-top:22px}
 .flegal .mono{font-size:10.5px}
 
@@ -355,7 +355,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="fcol"><span class="mono">Let's Work</span><a href="#produce">Fresh Produce</a><a href="#produce">Spices &amp; Grains</a><a href="#services">Logistics</a><a href="#contact">Partnerships</a></div>
     <div class="fcol"><span class="mono">Company</span><a href="#top">About</a><a href="#news">Newsroom</a><a href="#contact">Careers</a><a href="#contact">Contact</a></div>
   </div>
-  <div class="fwm"><img src="img/logo-wordmark.png" alt="NEXORA"></div>
+  <div class="fwm"><img src="img/logo-lockup.jpg" alt="NEXORA International Trading LLC — A next aura of global freshness"></div>
   <div class="flegal"><span class="mono">© 2026 NEXORA International Trading LLC</span><span class="mono">A next aura of global freshness</span></div>
 </footer>
 
